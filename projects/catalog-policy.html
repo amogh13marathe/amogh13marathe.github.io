@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catalog Policy Intelligence — Amogh Marathe</title>
+<meta name="description" content="A live AI cascade that classifies e-commerce product listings against policy dimensions in real time. Built by Amogh Marathe.">
+<meta property="og:title" content="Catalog Policy Intelligence — Amogh Marathe">
+<meta property="og:description" content="Paste any product listing and watch it route through a two-model AI cascade — Quick Check, Deep Review, then Human Review. Built with Gradio + Groq (free stack).">
+<meta property="og:url" content="https://amogh13marathe.github.io/projects/catalog-policy">
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KNT1H74BZQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-KNT1H74BZQ');
+</script>
+
+<style>
+  :root {
+    --navy: #0f172a;
+    --navy2: #1e293b;
+    --accent: #3b82f6;
+    --accent2: #0ea5e9;
+    --light: #f8fafc;
+    --muted: #94a3b8;
+    --border: #334155;
+    --white: #ffffff;
+    --green: #10b981;
+    --card: #1e293b;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body { background:var(--navy); color:var(--white); font-family:'Segoe UI',system-ui,-apple-system,sans-serif; line-height:1.6; }
+
+  nav {
+    position:fixed; top:0; width:100%; z-index:100;
+    background:rgba(15,23,42,0.95); backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border);
+    display:flex; justify-content:space-between; align-items:center;
+    padding:0 5vw; height:64px;
+  }
+  .nav-brand { font-weight:700; font-size:1.1rem; color:var(--white); text-decoration:none; letter-spacing:.5px; }
+  .nav-brand span { color:var(--accent); }
+  .nav-back { display:flex; align-items:center; gap:.5rem; color:var(--muted); text-decoration:none; font-size:.9rem; font-weight:500; transition:.2s; }
+  .nav-back:hover { color:var(--white); }
+
+  .hero-section {
+    padding:120px 5vw 60px;
+    background: radial-gradient(ellipse at 60% 40%, rgba(59,130,246,0.1) 0%, transparent 60%);
+  }
+  .hero-inner { max-width:900px; margin:0 auto; }
+  .breadcrumb { display:flex; align-items:center; gap:.5rem; color:var(--muted); font-size:.82rem; margin-bottom:1.5rem; }
+  .breadcrumb a { color:var(--accent2); text-decoration:none; }
+  .breadcrumb a:hover { text-decoration:underline; }
+  .project-tag { display:inline-block; background:rgba(59,130,246,0.1); border:1px solid rgba(59,130,246,0.3); color:var(--accent2); font-size:.75rem; font-weight:700; padding:.3rem .9rem; border-radius:999px; letter-spacing:.8px; text-transform:uppercase; margin-bottom:1rem; }
+  h1 { font-size:clamp(2rem,4vw,3rem); font-weight:800; line-height:1.15; margin-bottom:1rem; }
+  h1 span { background:linear-gradient(135deg,var(--accent),var(--accent2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+  .hero-desc { font-size:1.1rem; color:#cbd5e1; max-width:640px; line-height:1.8; margin-bottom:2rem; }
+  .hero-cta { display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:2.5rem; }
+  .btn-primary { background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#fff; padding:.75rem 1.8rem; border-radius:8px; text-decoration:none; font-weight:600; font-size:.95rem; transition:.2s; box-shadow:0 4px 20px rgba(59,130,246,0.35); }
+  .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 30px rgba(59,130,246,0.5); }
+  .btn-secondary { background:transparent; color:var(--white); padding:.75rem 1.8rem; border-radius:8px; text-decoration:none; font-weight:600; font-size:.95rem; border:1.5px solid var(--border); transition:.2s; }
+  .btn-secondary:hover { border-color:var(--accent); color:var(--accent); }
+
+  .meta-row { display:flex; gap:2rem; flex-wrap:wrap; }
+  .meta-badge { display:flex; flex-direction:column; gap:.2rem; }
+  .meta-label { font-size:.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:.8px; font-weight:600; }
+  .meta-value { font-size:.9rem; color:#e2e8f0; font-weight:500; }
+
+  /* EMBED */
+  .embed-section { padding:0 5vw 60px; }
+  .embed-inner { max-width:900px; margin:0 auto; }
+  .embed-wrapper {
+    border:1px solid var(--border); border-radius:16px; overflow:hidden;
+    box-shadow:0 20px 60px rgba(0,0,0,0.4);
+  }
+  .embed-header {
+    background:var(--navy2); padding:12px 20px;
+    display:flex; align-items:center; gap:8px;
+    border-bottom:1px solid var(--border);
+  }
+  .embed-dot { width:12px; height:12px; border-radius:50%; }
+  .embed-url { color:var(--muted); font-size:.8rem; margin-left:8px; font-family:monospace; }
+  iframe {
+    width:100%; height:720px; border:none; display:block;
+    background:#fff;
+  }
+
+  /* CASE STUDY */
+  .case-section { padding:60px 5vw; }
+  .case-inner { max-width:900px; margin:0 auto; }
+  .section-tag { color:var(--accent2); font-size:.75rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:.5rem; }
+  h2 { font-size:clamp(1.4rem,2.5vw,2rem); font-weight:800; margin-bottom:1rem; }
+  .case-body { color:#cbd5e1; line-height:1.85; }
+  .case-body p { margin-bottom:1rem; }
+  .case-body strong { color:var(--white); }
+
+  .cascade-diagram {
+    display:flex; align-items:center; gap:0; margin:2rem 0; flex-wrap:wrap;
+  }
+  .cascade-step {
+    background:var(--navy2); border:1px solid var(--border); border-radius:12px;
+    padding:1.25rem 1.5rem; flex:1; min-width:160px;
+  }
+  .cascade-step-label { font-size:.7rem; font-weight:700; color:var(--accent2); text-transform:uppercase; letter-spacing:.8px; margin-bottom:.3rem; }
+  .cascade-step-title { font-size:1rem; font-weight:700; color:var(--white); margin-bottom:.4rem; }
+  .cascade-step-desc { font-size:.78rem; color:var(--muted); line-height:1.5; }
+  .cascade-arrow { font-size:1.4rem; color:var(--border); padding:0 .5rem; flex-shrink:0; }
+
+  .dim-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin:2rem 0; }
+  .dim-card { background:var(--navy2); border:1px solid var(--border); border-radius:10px; padding:1.1rem; }
+  .dim-name { font-size:.82rem; font-weight:700; color:var(--accent2); text-transform:uppercase; letter-spacing:.5px; margin-bottom:.3rem; }
+  .dim-desc { font-size:.78rem; color:var(--muted); line-height:1.5; }
+
+  .stack-row { display:flex; flex-wrap:wrap; gap:.6rem; margin:1.5rem 0; }
+  .stack-chip { background:rgba(59,130,246,0.08); border:1px solid rgba(59,130,246,0.2); color:#93c5fd; font-size:.8rem; font-weight:600; padding:.3rem .8rem; border-radius:6px; }
+
+  .insight-list { list-style:none; margin:1.5rem 0; }
+  .insight-list li { display:flex; align-items:flex-start; gap:.75rem; color:#cbd5e1; font-size:.9rem; margin-bottom:.75rem; line-height:1.65; }
+  .insight-list li::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--accent); margin-top:.45rem; flex-shrink:0; }
+
+  .divider { border:none; border-top:1px solid var(--border); margin:3rem 0; }
+
+  footer { background:var(--navy); border-top:1px solid var(--border); padding:1.5rem 5vw; text-align:center; color:var(--muted); font-size:.82rem; }
+  footer a { color:var(--accent2); text-decoration:none; }
+
+  @media(max-width:700px) {
+    .dim-grid { grid-template-columns:1fr 1fr; }
+    iframe { height:560px; }
+    .meta-row { gap:1.2rem; }
+    .cascade-diagram { flex-direction:column; align-items:stretch; }
+    .cascade-arrow { transform:rotate(90deg); text-align:center; }
+  }
+  @media(max-width:480px) {
+    .dim-grid { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-brand">Amogh <span>Marathe</span></a>
+  <a href="/#tools" class="nav-back">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+    Back to portfolio
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero-section">
+  <div class="hero-inner">
+    <div class="breadcrumb">
+      <a href="/">Amogh Marathe</a>
+      <span>›</span>
+      <a href="/#tools">PM Tools</a>
+      <span>›</span>
+      <span>Catalog Policy Intelligence</span>
+    </div>
+    <div class="project-tag">PM Tool · AI Decision Systems</div>
+    <h1>Catalog Policy <span>Intelligence</span></h1>
+    <p class="hero-desc">A live AI cascade that classifies product listings against e-commerce policy in real time. Paste any product — watch it route through a fast AI, then a precise AI if the first wasn't confident enough, then to a human reviewer if needed. Some categories escalate to humans regardless of AI confidence.</p>
+    <div class="hero-cta">
+      <a href="https://huggingface.co/spaces/amogh-pm/catalog-policy-demo" target="_blank" rel="noopener" class="btn-primary" onclick="gtag('event','tool_open',{event_category:'tools',event_label:'catalog_policy_hero'})">
+        Try the Tool ↗
+      </a>
+    </div>
+    <div class="meta-row">
+      <div class="meta-badge"><span class="meta-label">Built with</span><span class="meta-value">Gradio · Groq · Two-model cascade</span></div>
+      <div class="meta-badge"><span class="meta-label">Cost to run</span><span class="meta-value">$0 — fully free stack</span></div>
+      <div class="meta-badge"><span class="meta-label">Hosted on</span><span class="meta-value">HuggingFace Spaces</span></div>
+      <div class="meta-badge"><span class="meta-label">Policy dimensions</span><span class="meta-value">6 — Weapons, HAZMAT, Pharma, Age, IP, Quality</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- EMBED -->
+<section class="embed-section">
+  <div class="embed-inner">
+    <div class="embed-wrapper">
+      <div class="embed-header">
+        <div class="embed-dot" style="background:#ef4444"></div>
+        <div class="embed-dot" style="background:#f59e0b"></div>
+        <div class="embed-dot" style="background:#22c55e"></div>
+        <span class="embed-url">huggingface.co/spaces/amogh-pm/catalog-policy-demo</span>
+      </div>
+      <iframe
+        src="https://amogh-pm-catalog-policy-demo.hf.space"
+        title="Catalog Policy Intelligence"
+        loading="lazy"
+        allow="clipboard-write"
+      ></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDY -->
+<section class="case-section">
+  <div class="case-inner">
+
+    <div class="section-tag">Why I built this</div>
+    <h2>The catalog moderation problem at scale</h2>
+    <div class="case-body">
+      <p>At large e-commerce platforms, catalog policy enforcement is a bottleneck. Manual review teams can't keep pace with the volume of new listings — millions per day at Amazon scale. The result is either an under-enforced catalog (counterfeit goods, hazardous items, undisclosed age-restricted products slip through) or an over-enforced one (legitimate sellers get wrongly blocked, creating support backlog and churn).</p>
+      <p>The right answer isn't "more AI" or "more humans." It's routing: use AI for the clear cases, and human review precisely where it matters. I built this tool to make that routing logic visible and interactive — a demonstration of how confidence thresholds, not model capability alone, determine where the accuracy/cost tradeoff lands.</p>
+      <p>This is also a pattern I apply directly in my PM work: at SquareTrade, the Natural Language Rules Engine I shipped uses a similar principle — AI translates requirements, then a human reviews the output before it goes live. The cascade design here scales that thinking.</p>
+    </div>
+
+    <hr class="divider">
+
+    <div class="section-tag">System design</div>
+    <h2>How the cascade works</h2>
+    <div class="case-body">
+      <p>The key insight is that most items are easy. A fast, cheap model can classify the vast majority with high confidence. The expensive, precise model is only invoked when the fast model is uncertain — which is a small fraction of total volume. Human review is reserved for mandatory safety cases and the items that neither model can resolve confidently.</p>
+    </div>
+
+    <div class="cascade-diagram">
+      <div class="cascade-step">
+        <div class="cascade-step-label">Step 1</div>
+        <div class="cascade-step-title">Quick Check</div>
+        <div class="cascade-step-desc">Fast 20B model. Cheap per call. Settles immediately if confidence ≥ 90% and no safety flags. Handles ~70–80% of items.</div>
+      </div>
+      <div class="cascade-arrow">→</div>
+      <div class="cascade-step">
+        <div class="cascade-step-label">Step 2</div>
+        <div class="cascade-step-title">Deep Review</div>
+        <div class="cascade-step-desc">Precise 120B model. Only called when Quick Check confidence falls below 90%. Settles if confidence ≥ 82%.</div>
+      </div>
+      <div class="cascade-arrow">→</div>
+      <div class="cascade-step">
+        <div class="cascade-step-label">Step 3</div>
+        <div class="cascade-step-title">Human Review</div>
+        <div class="cascade-step-desc">Weapons and pharmaceuticals always escalate here — no AI threshold overrides that. Also catches anything below the 82% bar.</div>
+      </div>
+    </div>
+
+    <div class="case-body">
+      <p>The thresholds (90% and 82%) are the real product decision, not the model choice. Set them too high and everything escalates to humans — expensive, slow. Set them too low and confident-but-wrong AI decisions slip through. The right thresholds depend on the cost of a false positive vs. a false negative, which is a business decision, not a technical one.</p>
+    </div>
+
+    <hr class="divider">
+
+    <div class="section-tag">Policy coverage</div>
+    <h2>Six dimensions, each with different escalation rules</h2>
+    <div class="case-body">
+      <p>Not all policy violations carry the same risk. Counterfeit goods and low-quality listings are bad for the marketplace; weapons and pharmaceutical misclassifications are potentially dangerous. The system treats them differently:</p>
+    </div>
+
+    <div class="dim-grid">
+      <div class="dim-card">
+        <div class="dim-name">🔫 Weapons</div>
+        <div class="dim-desc">Always human review. Firearms, ammo, restricted tactical items — no AI confidence threshold applies.</div>
+      </div>
+      <div class="dim-card">
+        <div class="dim-name">⚗️ HAZMAT</div>
+        <div class="dim-desc">Flammable, corrosive, or toxic materials. Shipping restrictions, labeling requirements, carrier compliance.</div>
+      </div>
+      <div class="dim-card">
+        <div class="dim-name">💊 Pharma</div>
+        <div class="dim-desc">Always human review. OTC drugs, supplements with medical claims, controlled substance adjacency.</div>
+      </div>
+      <div class="dim-card">
+        <div class="dim-name">🔞 Age-Restricted</div>
+        <div class="dim-desc">Alcohol, tobacco, adult content. Requires platform-level age verification gating.</div>
+      </div>
+      <div class="dim-card">
+        <div class="dim-name">™️ IP / Brand</div>
+        <div class="dim-desc">Counterfeit, replica, or unauthorized use of brand names and trademarks. Immediate REJECTED decision.</div>
+      </div>
+      <div class="dim-card">
+        <div class="dim-name">⭐ Quality</div>
+        <div class="dim-desc">Missing images, incomplete descriptions, unverifiable claims. Catalog standards violations.</div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="section-tag">Technical design</div>
+    <h2>Fully free stack, production-pattern architecture</h2>
+    <div class="case-body">
+      <p>The constraint: build it on tools any team can run at zero cost. No GPU inference locally — both models run on Groq's free-tier API, which is fast enough for real-time demo use. The cascade logic, confidence thresholds, and routing rules are all in the application layer, not the model.</p>
+    </div>
+    <div class="stack-row">
+      <span class="stack-chip">Gradio 5 — UI framework</span>
+      <span class="stack-chip">Groq — LLM inference API (free tier)</span>
+      <span class="stack-chip">openai/gpt-oss-20b — Quick Check model</span>
+      <span class="stack-chip">openai/gpt-oss-120b — Deep Review model</span>
+      <span class="stack-chip">HuggingFace Spaces — hosting ($0)</span>
+      <span class="stack-chip">ZeroGPU — HF free GPU runtime</span>
+      <span class="stack-chip">Python — application logic</span>
+    </div>
+    <div class="case-body">
+      <p>Both models are instructed to return structured JSON with decision, confidence score, risk score, flags, severity, and reasoning. JSON-mode enforces the schema. The confidence score drives routing; the flags drive hard overrides. The UI streams results as they arrive — users see the Quick Check result appear, then watch it escalate if confidence is insufficient.</p>
+    </div>
+
+    <hr class="divider">
+
+    <div class="section-tag">Key product decisions</div>
+    <h2>What I prioritized and why</h2>
+    <ul class="insight-list">
+      <li><strong>Thresholds as the core product variable.</strong> The 90% and 82% confidence thresholds are the most important numbers in the system — not the model names. These are the levers a PM and Trust &amp; Safety team would tune based on business outcomes, not engineering ones.</li>
+      <li><strong>Hard overrides for safety categories.</strong> Weapons and pharmaceuticals route to human review regardless of AI confidence. This isn't a technical limitation — it's a deliberate policy decision. No model confidence score justifies auto-approving a potential firearms listing.</li>
+      <li><strong>IP violations settle immediately at Quick Check.</strong> Counterfeit listings (e.g., "Louis Vuitton Replica") are rejected at the first model call without escalation. The cost of escalating a known-counterfeit item through the full cascade is higher than the false positive risk of an immediate rejection.</li>
+      <li><strong>Visible routing, not a black box.</strong> The UI shows which step each item was decided at and why — the confidence score, the threshold it hit, the flags it raised. This is what a Trust &amp; Safety PM would want to see when tuning the system.</li>
+      <li><strong>Real latency data surfaced in the output.</strong> Each result shows how long each model took. At scale, that number matters — it's the difference between real-time catalog submission feedback and a batch job that runs overnight.</li>
+    </ul>
+
+    <hr class="divider">
+
+    <div class="section-tag">Relevance to my PM work</div>
+    <h2>What this demonstrates</h2>
+    <div class="case-body">
+      <p>This tool demonstrates how I think about AI-augmented decision systems: AI handles volume, humans handle judgment calls, and the routing between them is a business policy, not a default setting. At SquareTrade, the agentic workflow I shipped for the Natural Language Rules Engine follows the same pattern — AI translates plain-English requirements into SpEL expressions, then a human reviewer approves before the rule goes live. That human checkpoint reduced rule-setup errors by 90%.</p>
+      <p>The catalog policy cascade also reflects how I approach product decisions in systems where errors have asymmetric costs. The question isn't "is the AI right?" — it's "what does it cost when the AI is wrong, and who should own that decision?" Getting that routing logic right is the product work. The models are interchangeable.</p>
+    </div>
+
+    <div style="margin-top:2.5rem;display:flex;gap:1rem;flex-wrap:wrap;">
+      <a href="https://huggingface.co/spaces/amogh-pm/catalog-policy-demo" target="_blank" rel="noopener" class="btn-primary" onclick="gtag('event','tool_open',{event_category:'tools',event_label:'catalog_policy_bottom'})">
+        Try the Tool ↗
+      </a>
+      <a href="/#tools" class="btn-secondary">Back to Portfolio</a>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  Built by <a href="/">Amogh Marathe</a> &nbsp;&middot;&nbsp; Denver, CO &nbsp;&middot;&nbsp; 2026
+</footer>
+
+</body>
+</html>
