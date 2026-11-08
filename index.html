@@ -624,10 +624,29 @@
         </div>
       </div>
 
-      <div class="tool-card placeholder">
-        <div style="font-size:2rem;margin-bottom:.75rem;">🔧</div>
-        <div style="font-weight:700;color:var(--muted);margin-bottom:.4rem;">Next tool in progress</div>
-        <div style="font-size:.82rem;color:var(--muted);">PRD quality scorer — same free stack.</div>
+      <div class="tool-card">
+        <div class="case-tag">AI Decision Systems &middot; E-Commerce</div>
+        <div class="case-title" style="font-size:1.2rem;">Catalog Policy Intelligence</div>
+        <p class="case-desc" style="margin-top:.5rem;">Paste any product listing and watch it get classified in real time by a live AI cascade. A fast model does the first pass — if confident enough, it settles. If not, a larger, more precise model takes over. Weapons and pharmaceuticals always escalate to a human reviewer, no matter what the AI says.</p>
+        <div class="tool-stack">
+          <span class="tool-chip">Gradio</span>
+          <span class="tool-chip">Groq</span>
+          <span class="tool-chip">AI Cascade</span>
+          <span class="tool-chip">HuggingFace Spaces</span>
+          <span class="tool-chip">$0 to run</span>
+        </div>
+        <div class="case-details" style="flex:1;">
+          <div class="case-detail-item">Two-model cascade: fast AI for high-confidence items, precise AI for edge cases</div>
+          <div class="case-detail-item">Six policy dimensions: Weapons, HAZMAT, Pharma, Age-restricted, IP/Brand, Quality</div>
+          <div class="case-detail-item">Mandatory human escalation for safety-critical categories regardless of AI confidence</div>
+        </div>
+        <div class="tool-btns">
+          <a href="https://huggingface.co/spaces/amogh-pm/catalog-policy-demo" target="_blank" rel="noopener"
+             class="btn-primary" style="font-size:.85rem;padding:.6rem 1.3rem;"
+             onclick="gtag('event','tool_open',{event_category:'tools',event_label:'catalog_policy'})">
+            Try it live ↗
+          </a>
+        </div>
       </div>
 
     </div>
