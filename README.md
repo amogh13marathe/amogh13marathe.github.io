@@ -11,37 +11,35 @@ Senior Technical Product Manager with 8 years building monetized API platforms, 
 | Metric | What I Built |
 |---|---|
 | **$800K ARR** | 0-to-1 Subscription Renewals API — Home Depot USA, zero marketing spend |
-| **$1.45M saved annually** | Natural Language Rules Engine + AI Agents (Microsoft Copilot / SpEL) |
-| **50M+ transactions/year** | Data API platform for Walmart, Target, Home Depot at <5% failure rate |
-| **80+ global retail partners** | Enterprise warranty ingestion platform scaled from 40 partners |
-| **40% faster onboarding** | Redesigned API documentation, sandbox, and integration flow |
+| **$1.45M saved annually** | Rules engine ($450K) and self-serve Email/SMS platform ($1M) |
+| **50M+ transactions/year** | Data API platform for Walmart, Target, Home Depot |
+| **40+ retail partners** | Enterprise warranty ingestion platform |
 | **90% fewer setup errors** | AI agent two-step loop: plain English → SpEL rule → plain English for approval |
 
 ---
 
 ## Featured Work
 
-### 1. Natural Language Rules Engine + AI Agents — $1.45M Saved
+### 1. Natural Language Rules Engine + AI Agents — $450K Saved
 Replaced a brittle hard-coded policy engine with a configurable Natural Language Rules Engine. Layered Microsoft Copilot AI agents to translate plain-English business requirements into SpEL (Spring Expression Language) expressions, then reverse-translated results back to plain English for business reviewer approval before execution.
 
 - Two-step agentic loop: English → SpEL rule → English (human-in-the-loop approval)
 - Eliminated engineering dependency for non-technical operators configuring billing decision trees
 - 90% reduction in rule-setup errors post-AI integration
-- Combined $450K (rules engine) + $1M (self-serve Email/SMS platform) in annual savings
+- $450K in annual savings, in addition to $1M from the self-serve Email/SMS platform
 
 ### 2. Subscription Renewals API — $800K ARR
-Identified a post-expiration gap in the SMB partner billing lifecycle. Built a 0-to-1 renewal API using a post-expiration pricing model that recovered lapsed subscriptions without marketing spend.
+Identified a post-expiration gap in the partner billing lifecycle. Built a 0-to-1 renewal API using a post-expiration timing model that recovered lapsed subscriptions without marketing spend.
 
 - Discovered pre-expiration outreach triggered a costly claim spike — redesigned the timing model
 - Generated $800K new ARR from Home Depot USA at zero marketing cost
-- Scaled the model to EU retail markets post-launch
 - Stack: REST API, schema validation, ETL pipeline, Informatica / Postgres
 
-### 3. Enterprise Data Ingestion Platform — 40% Faster Partner Onboarding
-Scaled the enterprise warranty ingestion platform from 40 to 80+ global retail partners while maintaining <5% API failure rate across 50M+ annual transactions.
+### 3. Enterprise Data Ingestion Platform — 40+ Retail Partners
+Scaled the enterprise warranty ingestion platform to 40+ retail partners on infrastructure handling 50M+ annual transactions.
 
 - Partners: Walmart, Target, Home Depot, Staples Canada
-- Launched Invoice Reporting API enabling programmatic billing reconciliation for EU retailers
+- Shipped the Claims Settlement Reporting API for Staples Canada, which new merchants enable through configuration alone
 - Redesigned API documentation, testing sandbox, and onboarding flow end-to-end
 - Schema validation and error-handling frameworks sustaining reliability at scale
 
